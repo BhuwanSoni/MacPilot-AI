@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "MacPilot AI Media Bridge",
+  "version": "1.0.0",
+  "description": "Reports active streaming and video playback metadata (YouTube, JioHotstar, Kick, Twitch, Netflix, Prime Video, Disney+, Spotify Web) to MacPilot AI Dynamic Island on localhost.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://*.netflix.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.amazon.com/gp/video/*",
+        "*://*.amazon.in/gp/video/*",
+        "*://*.disneyplus.com/*",
+        "*://*.jiohotstar.com/*",
+        "*://*.hotstar.com/*",
+        "*://*.hotstar.in/*",
+        "*://kick.com/*",
+        "*://*.kick.com/*",
+        "*://*.twitch.tv/*",
+        "*://open.spotify.com/*",
+        "*://vimeo.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MacPilot AI Media Bridge"
+  }
+}

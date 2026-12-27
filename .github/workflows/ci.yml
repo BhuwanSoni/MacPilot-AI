@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-extension:
+    name: Repository Hygiene & Browser Extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check forbidden files and secrets
+        run: |
+          set -euo pipefail
+          forbidden=$(find . -maxdepth 4 \( -name ".zshrc" -o -name ".env" -o -name ".env.*" -o -name ".credentials.json" -o -name ".agent-token" -o -name "*.p12" -o -name "*.pem" -o -name "*.key" -o -name "*.sqlite*" -o -name "*.db" -o -name "*.app" -o -name ".DS_Store" \) ! -name ".env.example" ! -path "./.git/*")
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden sensitive/local files tracked in repository:"
+            echo "$forbidden"
+            exit 1
+          fi
+          secret_locations=$(
+            grep -rnE "(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|AGENTROUTER_API_KEY[[:space:]]*=)" \
+              --exclude-dir=.git --exclude="config.example.json" . \
+              | cut -d: -f1,2 || true
+          )
+          if [ -n "$secret_locations" ]; then
+            echo "Potential hardcoded secret detected at these locations (values suppressed):"
+            echo "$secret_locations"
+            exit 1
+          fi
+          echo "Repository hygiene checks passed."
+
+      - name: Validate JSON configuration
+        run: |
+          set -euo pipefail
+          python3 -m json.tool config.example.json > /dev/null
+          echo "config.example.json is valid JSON."
+
+      - name: Validate Browser Extension manifest & JS syntax
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+
+          with open("BrowserExtension/manifest.json", encoding="utf-8") as handle:
+              manifest = json.load(handle)
+
+          assert manifest.get("manifest_version") == 3, "Expected Manifest V3"
+          assert manifest.get("permissions") == ["storage"], manifest.get("permissions")
+          assert manifest.get("host_permissions") == ["http://127.0.0.1/*"], manifest.get("host_permissions")
+          assert "tabs" not in manifest.get("permissions", []), "tabs permission must remain removed"
+          print("Manifest permissions validated: storage + loopback host only.")
+          PY
+          node --check BrowserExtension/content.js
+          node --check BrowserExtension/background.js
+          node --check BrowserExtension/popup.js
+          echo "BrowserExtension validation passed."
+
+      - name: Check Git whitespace hygiene
+        run: |
+          set -euo pipefail
+          empty_tree=$(git hash-object -t tree /dev/null)
+          git diff --check "$empty_tree" HEAD
+          echo "Git whitespace hygiene passed."
+
+  build-and-test:
+    name: Build & Test (macOS)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Validate Info.plist, entitlements, and example config
+        run: |
+          set -euo pipefail
+          plutil -lint Resources/Info.plist
+          plutil -lint Resources/MacPilot.entitlements
+          python3 -m json.tool config.example.json > /dev/null
+          echo "macOS configuration files validated."
+
+      - name: Build MacPilot.app
+        run: ./Scripts/build-app.sh
+
+      - name: Verify app bundle exists
+        run: |
+          test -x MacPilot.app/Contents/MacOS/MacPilotDesktop
+          test -f MacPilot.app/Contents/Info.plist
+          echo "MacPilot.app bundle verified."
+
+      - name: Run MacPilotSelfTests
+        run: |
+          mkdir -p .build-cache/clang .build-cache/swift
+          CLANG_MODULE_CACHE_PATH="$PWD/.build-cache/clang" \
+          SWIFT_MODULE_CACHE_PATH="$PWD/.build-cache/swift" \
+          swift run --disable-sandbox MacPilotSelfTests

@@ -1,0 +1,66 @@
+# macOS & Finder
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# SwiftPM & Xcode Build Artifacts
+.build/
+.build-cache/
+DerivedData/
+dist/
+MacPilot.app/
+*.app/
+*.xcuserstate
+xcuserdata/
+Resources/AppIcon.iconset/
+
+# Local Environment, Credentials & Secrets
+.env
+.env.*
+!.env.example
+.zshrc
+.zprofile
+.bashrc
+.bash_profile
+.git-credentials
+.credentials.json
+.agent-token
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.csr
+*.der
+*.jks
+*.keystore
+*.mobileprovision
+
+# Logs, Probes, Temp & Editor Files
+*.log
+*.tmp
+*.swp
+*.orig
+.probe/
+.vscode/
+
+# Local Databases & User State
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+*.db-*
+desktop-widgets-data.json
+settings.json
+widget-layouts.json
+launcher.json
+calculator-history.json
+wallpaper-library.json
+
+# Legacy local-only status documents (preserved on disk, excluded from public release)
+DEVELOPMENT_LOG.md
+FEATURE_CHECKLIST.md
+KNOWN_ISSUES.md
+TEST_RESULTS.md
+PROJECT_STATUS.md

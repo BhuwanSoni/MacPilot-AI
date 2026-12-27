@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacPilot</string>
+    <key>CFBundleExecutable</key>
+    <string>MacPilotDesktop</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.macpilot.desktop</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+	<key>CFBundleName</key>
+	<string>MacPilot</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <false/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
+    <key>NSCalendarsUsageDescription</key>
+    <string>MacPilot displays your Calendar events in the calendar and agenda widgets.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>MacPilot reads your Calendar events to build a local agenda. Event data is not uploaded.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>MacPilot accesses Desktop folder metadata only for local storage widgets and user-requested agent actions.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>MacPilot accesses Documents folder metadata only for local storage widgets and user-requested agent actions.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>MacPilot accesses Downloads folder metadata only for local storage widgets and user-requested agent actions.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>MacPilot uses your approximate location for local weather and sunrise calculations when you request it.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>MacPilot uses the microphone only while you hold a voice-input session in MacPilot AI.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>MacPilot transcribes your voice into the AI message composer using Apple Speech recognition.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>MacPilot uses AppleScript automation to read and control media in Spotify, Music, QuickTime, Chrome, and Safari when you enable media detection.</string>
+    <key>NSAppleMusicUsageDescription</key>
+    <string>MacPilot reads the currently playing Music track when you enable media detection.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>MacPilot displays connected Bluetooth devices, audio routing, and battery status in the Dynamic Island.</string>
+</dict>
+</plist>

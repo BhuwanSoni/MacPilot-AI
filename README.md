@@ -4,11 +4,33 @@
 
 MacPilot AI is an open-source, native macOS desktop companion built with Swift, SwiftUI, and AppKit. It provides floating widgets, a notch-aware Dynamic Island, local system utilities, media metadata, communication-app companions, and an optional AI workspace backed by user-configured providers.
 
+[![Download DMG: v0.1.0-beta](https://img.shields.io/badge/Download-DMG%20(Apple%20Silicon)-5E8BFF.svg)](https://github.com/BhuwanSoni/MacPilot-AI/releases/download/v0.1.0-beta/MacPilot-AI-v0.1.0-beta-arm64.dmg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Target: macOS 14+](https://img.shields.io/badge/Target-macOS%2014%2B-black.svg)](MACOS_COMPATIBILITY.md)
 [![Dependencies: SwiftPM external deps 0](https://img.shields.io/badge/SwiftPM%20dependencies-0-brightgreen.svg)](Package.swift)
 
-> **Release status:** `v0.1.0-beta` source-only preparation. macOS builds are currently ad-hoc signed and **not notarized**. No consumer-ready DMG is published. See [CHANGELOG.md](CHANGELOG.md), [MACPILOT_AUDIT.md](MACPILOT_AUDIT.md), and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for verified scope and remaining gates.
+> **Release status:** Public Beta (`v0.1.0-beta`) with a downloadable **Apple Silicon (`arm64`) `.dmg` installer** (ad-hoc signed, **not notarized by Apple**). See [Download & Install](#download--install-no-coding-required) below, plus [CHANGELOG.md](CHANGELOG.md), [MACPILOT_AUDIT.md](MACPILOT_AUDIT.md), and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+## Download & Install (No Coding Required)
+
+1. **Download the installer** (macOS 14+, Apple Silicon `arm64`, ~5.4 MB):
+   - **[Download `MacPilot-AI-v0.1.0-beta-arm64.dmg`](https://github.com/BhuwanSoni/MacPilot-AI/releases/download/v0.1.0-beta/MacPilot-AI-v0.1.0-beta-arm64.dmg)**
+   - Optional checksum: [`MacPilot-AI-v0.1.0-beta-arm64.dmg.sha256`](https://github.com/BhuwanSoni/MacPilot-AI/releases/download/v0.1.0-beta/MacPilot-AI-v0.1.0-beta-arm64.dmg.sha256)
+2. **Open the `.dmg`** and drag **`MacPilot.app`** onto the **`Applications`** folder shortcut.
+3. **Launch `MacPilot`** from Applications (first launch only):
+   - Because this beta is **ad-hoc signed and not yet notarized by Apple**, macOS Gatekeeper may block the first open.
+   - **Option A (System Settings):** Open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.
+   - **Option B (Terminal):** Run once, then open normally:
+     ```bash
+     xattr -cr /Applications/MacPilot.app
+     open /Applications/MacPilot.app
+     ```
+4. *(Optional)* Verify your download matches the release checksum:
+   ```bash
+   cd ~/Downloads && shasum -a 256 -c MacPilot-AI-v0.1.0-beta-arm64.dmg.sha256
+   ```
+
+> On **Intel Macs** or if you prefer building yourself, follow [Build and Run](#build-and-run) below. Developer ID signing and Apple notarization are planned for the next distribution milestone.
 
 ## Feature Status
 
@@ -33,6 +55,7 @@ This project uses five labels consistently across its documentation:
 | Localhost agent server and approval flow | **Verified** | Loopback binding, bearer authentication, origin/host checks, approval-gated tool catalog, and write behavior are automated-tested. Desktop click/type/screen tools require manual permission and GUI QA. |
 | Weather, markets, calendar, location, and system widgets | **Partially implemented** | Parsers, solar/timezone calculations, and local persistence have tests. Live EventKit, CoreLocation, public-feed, and visual widget behavior remain manual checks. |
 | Brightness slider in Command Centre | **Experimental** | Uses Apple's private `DisplayServices.framework` through `dlopen` with a graceful fallback when unavailable. This is a distribution risk and is not suitable to treat as a supported public API. |
+| Ad-hoc beta DMG (Apple Silicon) | **Partially implemented** | `MacPilot-AI-v0.1.0-beta-arm64.dmg` + SHA-256 published on `v0.1.0-beta` pre-release; ad-hoc signed (not notarized — requires one-time Gatekeeper approval). |
 | Signed, notarized DMG, automatic updates, Homebrew Cask | **Planned** | Preparation is documented in [SIGNING_NOTARIZATION.md](SIGNING_NOTARIZATION.md); none of these distribution steps is complete. |
 
 ## Screenshots

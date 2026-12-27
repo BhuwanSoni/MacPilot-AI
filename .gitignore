@@ -8,6 +8,8 @@
 .build-cache/
 DerivedData/
 dist/
+*.dmg
+*.dmg.sha256
 MacPilot.app/
 *.app/
 *.xcuserstate

@@ -1,8 +1,32 @@
 # Installation and Developer Setup
 
-MacPilot AI is currently a **source-build beta**. There is no signed/notarized DMG yet, so the supported installation path is to build `MacPilot.app` locally from the repository.
+There are two ways to run **MacPilot AI**:
+- **Quick install (recommended for Apple Silicon users):** Download the ready-to-install `.dmg` beta below — no Xcode or coding needed.
+- **Build from source (developers & Intel Macs):** Build `MacPilot.app` locally via `./Scripts/build-app.sh`.
 
-## Requirements
+## Quick Install via `.dmg` (No Coding Required)
+
+1. Download from the [`v0.1.0-beta` GitHub Release](https://github.com/BhuwanSoni/MacPilot-AI/releases/tag/v0.1.0-beta):
+   - **`MacPilot-AI-v0.1.0-beta-arm64.dmg`** (macOS 14+, Apple Silicon `arm64`, ~5.4 MB)
+   - **`MacPilot-AI-v0.1.0-beta-arm64.dmg.sha256`** (optional checksum verification)
+2. Double-click the `.dmg` file and drag **`MacPilot.app`** onto **`Applications`**.
+3. Open **MacPilot** from `/Applications`. Because this open-source beta is **ad-hoc signed and not notarized by Apple**, macOS Gatekeeper may show a warning on the first launch only:
+   - **GUI:** Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+   - **Terminal (alternative):**
+     ```bash
+     xattr -cr /Applications/MacPilot.app
+     open /Applications/MacPilot.app
+     ```
+4. *(Optional)* Verify the `.dmg` checksum before opening:
+   ```bash
+   cd ~/Downloads && shasum -a 256 -c MacPilot-AI-v0.1.0-beta-arm64.dmg.sha256
+   ```
+
+To build your own `.dmg` from source later, run `./Scripts/build-dmg.sh` (outputs to `dist/`).
+
+---
+
+## Requirements (Building from Source)
 
 - macOS 14.0 or later (the current audit was run on Apple Silicon macOS 27.3)
 - Xcode or Command Line Tools with a Swift 6.0+ toolchain
